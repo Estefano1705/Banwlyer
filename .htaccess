@@ -1,0 +1,15 @@
+# Activar mod_rewrite
+RewriteEngine On
+
+# Excluir cualquier ruta que contenga ajax.php, independientemente de su ubicación o parámetros
+RewriteCond %{REQUEST_URI} ajax\.php [NC]
+RewriteRule ^ - [L]
+
+# Ocultar la extensión .php de los archivos que no son "ajax.php"
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Redirigir URLs con .php a URLs sin extensión
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php\s [NC]
+RewriteRule ^ %1 [R=301,L]
